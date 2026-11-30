@@ -1,0 +1,30 @@
+start_room: village
+rooms:
+  village:
+    description: "A small village square. A shopkeeper stands beside a wooden stall."
+    exits: {north: forest, east: shop}
+    items: [key]
+  forest:
+    description: "A quiet forest with an old locked gate to the east."
+    exits: {south: village, east: gate}
+    items: [herb]
+  shop:
+    description: "A friendly shop with shelves of useful supplies."
+    exits: {west: village}
+    items: [potion]
+  gate:
+    description: "A stone courtyard beyond the gate. The treasure chest is here."
+    exits: {west: forest}
+    items: [treasure]
+items:
+  key: {price: 5, sell_price: 2, usable: true}
+  herb: {price: 3, sell_price: 1, usable: true}
+  potion: {price: 8, sell_price: 4, usable: true}
+  treasure: {price: 0, sell_price: 0, usable: true}
+shopkeeper: shop
+starting_coins: 10
+starting_health: 10
+inventory_limit: 5
+locked_exits:
+  forest:east: {requires: key, message: "The key opens the old gate."}
+win_item: treasure
